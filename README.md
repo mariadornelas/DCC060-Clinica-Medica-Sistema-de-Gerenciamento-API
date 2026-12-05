@@ -1,70 +1,55 @@
-> **Veja o arquivo `COMO-RODAR.md` na pasta acima** para o passo a passo atualizado (banco no modelo do grupo 11).
+# API do Sistema de Gerenciamento de Clínica Médica
 
-# Medical Clinic Management System API
+Uma API simples e direta em Node.js para gerenciar uma clínica médica, construída com Express.js e PostgreSQL.
 
-A simple and straightforward Node.js API for managing a medical clinic, built with Express.js and PostgreSQL.
+## Pré-requisitos
 
-## Prerequisites
+- Node.js (v14 ou superior)
+- Banco de dados PostgreSQL
+- npm ou yarn
 
-- Node.js (v14 or higher)
-- PostgreSQL database
-- npm or yarn
+## Configuração
 
-## Setup
-
-1. **Install dependencies:**
+1. **Instale as dependências:**
    ```bash
    npm install
    ```
 
-2. **Configure environment variables:**
-   - Copy `.env.example` to `.env`
-   - Update the database connection details in `.env`:
+2. **Configure as variáveis de ambiente:**
+   - Copie `.env.example` para `.env`
+   - Atualize os dados de conexão com o banco no `.env`:
    ```
    DB_HOST=localhost
    DB_PORT=5432
    DB_NAME=clinica_medica
-   DB_USER=your_username
-   DB_PASSWORD=your_password
+   DB_USER=seu_usuario
+   DB_PASSWORD=sua_senha
    PORT=3000
    NODE_ENV=development
    ```
 
-3. **Start the server:**
+3. **Inicie o servidor:**
    ```bash
-   # Development mode (with auto-restart)
+   # Modo de desenvolvimento (reinicia automaticamente)
    npm run dev
    
-   # Production mode
+   # Modo de produção
    npm start
    ```
 
-4. **Test the API:**
-   - Health check: `GET http://localhost:3000/health`
-   - **API Documentation (Swagger)**: `http://localhost:3000/api-docs`
+## Endpoints da API
 
-## 📚 API Documentation
+### Pacientes
 
-The API includes interactive Swagger documentation available at `http://localhost:3000/api-docs`. This provides:
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/pacientes` | Lista todos os pacientes |
+| GET | `/api/pacientes/:id` | Busca paciente pelo ID |
+| POST | `/api/pacientes` | Cadastra novo paciente |
+| PUT | `/api/pacientes/:id` | Atualiza paciente |
+| DELETE | `/api/pacientes/:id` | Exclui paciente |
 
-- Complete API endpoint documentation
-- Interactive testing interface
-- Request/response examples
-- Schema definitions
-
-## API Endpoints
-
-### Patients (Pacientes)
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/pacientes` | List all patients |
-| GET | `/api/pacientes/:id` | Get patient by ID |
-| POST | `/api/pacientes` | Create new patient |
-| PUT | `/api/pacientes/:id` | Update patient |
-| DELETE | `/api/pacientes/:id` | Delete patient |
-
-### Patient Data Structure
+### Estrutura dos Dados do Paciente
 
 ```json
 {
@@ -80,9 +65,9 @@ The API includes interactive Swagger documentation available at `http://localhos
 }
 ```
 
-### Example Requests
+### Exemplos de Requisições
 
-**Create Patient:**
+**Cadastrar Paciente:**
 ```bash
 POST /api/pacientes
 Content-Type: application/json
@@ -98,7 +83,7 @@ Content-Type: application/json
 }
 ```
 
-**Update Patient:**
+**Atualizar Paciente:**
 ```bash
 PUT /api/pacientes/1
 Content-Type: application/json
@@ -114,48 +99,30 @@ Content-Type: application/json
 }
 ```
 
-## Project Structure
+## Estrutura do Projeto
 
 ```
 src/
 ├── config/
-│   └── database.js      # Database connection configuration
+│   └── database.js      # Configuração da conexão com o banco
 ├── controllers/
-│   └── pacienteController.js  # Patient CRUD operations
+│   └── pacienteController.js  # Operações CRUD de pacientes
 ├── routes/
-│   └── pacienteRoutes.js      # Patient route definitions
-└── server.js            # Main application entry point
+│   └── pacienteRoutes.js      # Definição das rotas de pacientes
+└── server.js            # Ponto de entrada da aplicação
 ```
 
-## Features
+## Funcionalidades
 
-- ✅ Full CRUD operations for patients
-- ✅ Interactive API documentation with Swagger
-- ✅ Database transactions for data integrity
-- ✅ Proper error handling
-- ✅ Input validation
-- ✅ Foreign key relationship handling
-- ✅ Clean and organized code structure
-- ✅ Raw SQL queries (no ORM)
+- ✅ CRUD completo de pacientes
+- ✅ Documentação interativa da API com Swagger
+- ✅ Transações no banco para garantir a integridade dos dados
+- ✅ Tratamento adequado de erros
+- ✅ Validação dos dados de entrada
+- ✅ Tratamento dos relacionamentos de chave estrangeira
+- ✅ Código limpo e organizado
+- ✅ Consultas em SQL puro (sem ORM)
 
-## Database Schema
+## Esquema do Banco de Dados
 
-The API follows the database schema defined in `.github/instructions/instructions.instructions.md`, with proper relationships between `Pessoa`, `Paciente`, and `Convenio` tables.
-
-## Error Handling
-
-The API includes comprehensive error handling for:
-- Invalid input data
-- Database constraint violations
-- Missing resources (404)
-- Server errors (500)
-
-## Next Steps
-
-This architecture is designed to be easily extensible. To add more CRUDs (e.g., for doctors, appointments), simply:
-
-1. Create a new controller in `src/controllers/`
-2. Create corresponding routes in `src/routes/`
-3. Add the routes to `src/server.js`
-
-The same pattern can be followed for all other entities in the medical clinic system.
+A API segue o esquema de banco definido em `.github/instructions/instructions.instructions.md`, com os relacionamentos corretos entre as tabelas `Pessoa`, `Paciente` e `Convenio`.
